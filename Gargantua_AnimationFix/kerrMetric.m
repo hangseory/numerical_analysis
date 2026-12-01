@@ -1,9 +1,11 @@
-function g = kerrMetric(r,a)
+    function g = kerrMetric(r,a)
 % KERRMETRIC  Metric components at the equator of a Kerr black hole.
 % Coordinate order: [t, r, phi]. Natural units G=c=M=1.
-%
-% Used to compare the spacecraft's four-velocity before and after a burn.
 horizon = 1 + sqrt(1-a^2);
+if r <= horizon
+    error('kerrMetric:RadiusInsideHorizon', ...
+        'Radius r must be greater than the event horizon (r > %.16g).', horizon);
+end
 inner = 1 - sqrt(1-a^2);
 delta = (r-horizon)*(r-inner); % More stable than r^2-2*r+a^2
 
